@@ -1,0 +1,121 @@
+#!/bin/sh
+# ----------------------------------------------------------------------------
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#    http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+# ----------------------------------------------------------------------------
+
+# ----------------------------------------------------------------------------
+# Apache Maven Wrapper startup script, version 3.3.4
+#
+# Optional ENV vars
+#   MVNW_REPOURL - repo url base for downloading maven distribution
+#   MVNW_USERNAME/MVNW_PASSWORD - user and password for downloading maven
+#   MVNW_VERBOSE - true: enable verbose log; others: silence the output
+# ----------------------------------------------------------------------------
+
+set -e
+
+if [ "$MVNW_VERBOSE" = "true" ]; then
+  set -x
+fi
+
+# Set the script directory
+scriptDir=$(dirname "$0")
+
+# calculate distributionUrl, requires .mvn/wrapper/maven-wrapper.properties
+distributionUrl=$(sed -n 's/^distributionUrl=//p' "$scriptDir/.mvn/wrapper/maven-wrapper.properties")
+if [ -z "$distributionUrl" ]; then
+  echo "cannot read distributionUrl property in $scriptDir/.mvn/wrapper/maven-wrapper.properties" >&2
+  exit 1
+fi
+
+case "$distributionUrl" in
+  *maven-mvnd-*)
+    USE_MVND=true
+    # Replace bin with platform for mvnd
+    case "$(uname -s)" in
+      Darwin) distributionUrl=$(echo "$distributionUrl" | sed 's/-bin\.[^.]*$/-darwin-amd64.tar.gz/') ;;
+      Linux)  distributionUrl=$(echo "$distributionUrl" | sed 's/-bin\.[^.]*$/-linux-amd64.tar.gz/') ;;
+    esac
+    MVN_CMD="mvnd"
+    ;;
+  *)
+    USE_MVND=false
+    MVN_CMD="mvn"
+    ;;
+esac
+
+# apply MVNW_REPOURL and calculate MAVEN_HOME
+if [ -n "$MVNW_REPOURL" ]; then
+  if [ "$USE_MVND" = "false" ]; then
+    MVNW_REPO_PATTERN="/org/apache/maven/"
+  else
+    MVNW_REPO_PATTERN="/maven/mvnd/"
+  fi
+  distributionUrl="$MVNW_REPOURL$MVNW_REPO_PATTERN$(echo "$distributionUrl" | sed "s|^.*$MVNW_REPO_PATTERN||")"
+fi
+
+distributionUrlName=$(basename "$distributionUrl")
+distributionUrlNameMain=$(echo "$distributionUrlName" | sed 's/\.[^.]*$//;s/-bin$//')
+
+MAVEN_M2_PATH="$HOME/.m2"
+if [ -n "$MAVEN_USER_HOME" ]; then
+  MAVEN_M2_PATH="$MAVEN_USER_HOME"
+fi
+
+MAVEN_WRAPPER_DISTS="$MAVEN_M2_PATH/wrapper/dists"
+MAVEN_HOME_PARENT="$MAVEN_WRAPPER_DISTS/$distributionUrlNameMain"
+MAVEN_HOME_NAME=$(echo "$distributionUrl" | sha256sum | awk '{print $1}')
+MAVEN_HOME="$MAVEN_HOME_PARENT/$MAVEN_HOME_NAME"
+
+if [ -d "$MAVEN_HOME" ]; then
+  exec "$MAVEN_HOME/bin/$MVN_CMD" "$@"
+fi
+
+# Download and Install Apache Maven
+echo "Couldn't find MAVEN_HOME, downloading and installing it ..."
+echo "Downloading from: $distributionUrl"
+mkdir -p "$MAVEN_HOME_PARENT"
+TMP_DIR=$(mktemp -d)
+trap 'rm -rf "$TMP_DIR"' EXIT
+
+if [ -n "$MVNW_USERNAME" ] && [ -n "$MVNW_PASSWORD" ]; then
+  curl -u "$MVNW_USERNAME:$MVNW_PASSWORD" -fL "$distributionUrl" -o "$TMP_DIR/$distributionUrlName"
+else
+  curl -fL "$distributionUrl" -o "$TMP_DIR/$distributionUrlName"
+fi
+
+# If specified, validate the SHA-256 sum of the Maven distribution zip file
+distributionSha256Sum=$(sed -n 's/^distributionSha256Sum=//p' "$scriptDir/.mvn/wrapper/maven-wrapper.properties")
+if [ -n "$distributionSha256Sum" ]; then
+  if [ "$USE_MVND" = "true" ]; then
+    echo "Checksum validation is not supported for maven-mvnd." >&2
+    exit 1
+  fi
+  echo "$distributionSha256Sum  $TMP_DIR/$distributionUrlName" | sha256sum -c -
+fi
+
+# unzip and move
+case "$distributionUrlName" in
+  *.zip) unzip "$TMP_DIR/$distributionUrlName" -d "$TMP_DIR" ;;
+  *.tar.gz) tar -xzf "$TMP_DIR/$distributionUrlName" -C "$TMP_DIR" ;;
+esac
+
+actualDistributionDir=$(find "$TMP_DIR" -maxdepth 2 -name "bin" -type d | head -n 1 | xargs dirname | xargs basename)
+mv "$TMP_DIR/$actualDistributionDir" "$MAVEN_HOME"
+
+exec "$MAVEN_HOME/bin/$MVN_CMD" "$@"

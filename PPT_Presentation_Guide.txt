@@ -1,0 +1,142 @@
+================================================================================
+FINAL PROJECT PPT PRESENTATION GUIDE (EXPANDED - 22 SLIDES)
+================================================================================
+(நீங்கள் கேட்டபடி நிறைய Content, Technical Details மற்றும் 22 Slides கொண்ட ஒரு முழுமையான, பிரம்மாண்டமான PPT கைடு இதோ!)
+
+SLIDE 1: TITLE SLIDE
+- Title: AI-Driven Multi-Branch Retail Stock Synchronization
+- Subtitle: Predictive E-Commerce System
+- Presenter Details: Your Name, Register Number, Department
+- Guide Details: Under the Guidance of [Guide Name]
+
+SLIDE 2: ABSTRACT
+- Title: Abstract
+- The retail landscape is increasingly omnichannel, requiring seamless integration between physical point-of-sale (POS) and digital e-commerce.
+- This project proposes a centralized, AI-driven stock synchronization engine.
+- It dynamically manages inventory across 'N' number of geographical branches in real-time.
+- Introduces a proprietary "Cross-Branch Order Routing Algorithm" to eliminate localized stockouts and rescue potential lost sales.
+
+SLIDE 3: INTRODUCTION
+- Title: Introduction
+- Modern retail chains struggle with fragmented data silos where each physical store operates independently.
+- E-commerce portals often lack real-time visibility into specific local branch inventories.
+- This system bridges the gap by utilizing a highly scalable Spring Boot backend connected to a centralized MySQL database.
+- Features include automated stock tracking, dynamic AI personal shopping, and cross-branch logistics calculations.
+
+SLIDE 4: EXISTING SYSTEM & LIMITATIONS
+- Title: Limitations of the Existing System
+- Localized Stockouts: A customer visiting Branch A may find a product out of stock, even if Branch B has excess inventory.
+- Data Asymmetry: Online portals often display global stock, leading to delivery delays if the nearest warehouse is empty.
+- Manual Inventory Audits: Staff rely on physical counting rather than algorithmic threshold warnings.
+- Lost Revenue: High rate of cart abandonment when customers cannot easily procure out-of-stock items.
+
+SLIDE 5: PROPOSED SYSTEM
+- Title: Proposed System Solution
+- Centralized Data Source: A single, normalized MySQL database acts as the master truth for all branches.
+- Real-Time POS Sync: When a staff member scans an item in-store, the global inventory is deducted in milliseconds.
+- Dynamic E-Commerce: Customers select their local branch, and the website mathematically recalculates available stock and pricing instantly.
+- Cross-Branch Routing: AI automatically queries neighboring branches when local stock reaches zero, calculating distance and extra logistics fees.
+
+SLIDE 6: OBJECTIVES
+- Title: Primary Objectives
+- To architect a massive, scalable enterprise resource planning (ERP) system for multi-branch retail.
+- To enforce strict ACID compliance using Spring Data JPA, ensuring financial transaction integrity.
+- To implement AI predictive models that suggest restock alerts before a branch actually runs out of high-demand items.
+- To deliver a premium, responsive UI/UX using React.js and Tailwind CSS.
+
+SLIDE 7: SYSTEM ARCHITECTURE
+- Title: Unified System Architecture
+- Content: [நீங்கள் டவுன்லோட் செய்த ADMIN FLOW DIAGRAM (PNG)-ஐ இங்கே வைக்கவும்]
+- Speaker Notes: Explain how the architecture is split into 3 flows (Admin, Staff, Customer) that all communicate via REST APIs to a single global database.
+
+SLIDE 8: TECHNOLOGY STACK (FRONTEND)
+- Title: Presentation Tier (Frontend Stack)
+- Framework: React.js (v18) for building a Single Page Application (SPA).
+- Styling: Tailwind CSS for utility-first, highly responsive glassmorphism UI design.
+- State Management: Context API / Redux for managing complex shopping cart and user session states.
+- Networking: Axios for executing asynchronous, secure HTTP requests to the backend server.
+
+SLIDE 9: TECHNOLOGY STACK (BACKEND & DB)
+- Title: Application & Data Tier (Backend Stack)
+- Framework: Java Spring Boot 3.x for creating stateless, high-performance RESTful APIs.
+- ORM Tool: Hibernate & Spring Data JPA for mapping Java Object classes directly to database tables.
+- Database: MySQL Server (v8.0) utilizing strict foreign key constraints for absolute data integrity.
+- Security: JWT (JSON Web Tokens) for highly encrypted, role-based authentication (Admin/Staff/Customer).
+
+SLIDE 10: DATABASE DESIGN
+- Title: Database Entity Relationship
+- Content: [டேட்டாபேஸ் டேபிள்கள் அல்லது MySQL Workbench இமேஜை இங்கே வைக்கவும்]
+- Core Entities: USERS, BRANCHES, PRODUCTS, INVENTORY, SALES, and STOCK_TRANSFERS.
+- Architecture ensures that every Product ID is mathematically mapped to a specific Branch ID to track exact quantities per location.
+
+SLIDE 11: MODULE 1 - ADMINISTRATOR
+- Title: Module 1: Administrator Command Center
+- Role: Supreme authority over the entire retail network.
+- Global Dashboard: Calculates and displays total enterprise revenue and real-time inventory valuations.
+- CRUD Operations: Authorized to create new physical branches, register staff accounts, and launch new products to the global catalog.
+- Transfer Authority: Reviews all incoming cross-branch stock transfer requests and has final approval based on logistical viability.
+
+SLIDE 12: MODULE 2 - STAFF OPERATIONS
+- Title: Module 2: Staff Operations & Point of Sale
+- Role: Branch-specific employees handling physical customers.
+- Branch Isolation: Staff accounts are strictly bound to a single Branch ID, preventing them from altering data in other locations.
+- POS Execution: Processes physical walk-in sales which trigger instant API calls to deduct global database stock.
+- Shelf Monitoring: Staff can physically verify shelf counts and trigger "Low Stock Transfer Requests" directly to the Admin.
+
+SLIDE 13: MODULE 3 - CUSTOMER PORTAL
+- Title: Module 3: Customer E-Commerce Dashboard
+- Role: The digital storefront for public consumers.
+- Dynamic Storefront: Catalog entirely re-renders based on the specific branch the user selects from the dropdown.
+- Secure Cart: Cart validation ensures a product hasn't been physically sold in-store while the online user was browsing.
+- Checkout Gateway: Processes secure transactions and generates automated E-Invoices.
+
+SLIDE 14: MODULE 4 - AI ENGINE
+- Title: Module 4: Artificial Intelligence Engine
+- AI Personal Shopper: Utilizes a neural network scoring system. It tracks user brand preferences and mathematically sorts the product catalog to show highly relevant items first.
+- GadgetSync NLP Chatbot: Integrated natural language processor that answers user queries regarding store policies and product categories automatically.
+
+SLIDE 15: CORE USP - CROSS-BRANCH ROUTING
+- Title: Cross-Branch Order Routing Algorithm
+- The primary technical achievement of this project.
+- Trigger: A customer attempts to buy an item, but local branch inventory = 0.
+- Execution: System prevents an "Out of Stock" error. Instead, it queries the MySQL DB for all other branches holding that exact Product ID.
+- Resolution: Finds the nearest branch with surplus stock, calculates a small inter-branch logistics shipping fee, and successfully secures the sale.
+
+SLIDE 16: CORE USP - TRANSACTIONAL SAFETY
+- Title: Transactional Integrity (ACID Compliance)
+- Problem: What happens if an online customer and a physical staff member click "Buy" on the last remaining iPhone at the exact same millisecond?
+- Solution: Spring Boot @Transactional annotations.
+- The database locks the row. The first request is processed, deducting stock to 0. The second request is rolled back immediately, preventing negative inventory data corruption.
+
+SLIDE 17: OUTPUT SCREENSHOT (ADMIN)
+- Title: Administrator & Staff Portals
+- Content: [Admin Dashboard-ன் ஸ்கிரீன்ஷாட்டை இங்கே வைக்கவும்]
+- Content: [Staff POS-ன் ஸ்கிரீன்ஷாட்டை இங்கே வைக்கவும்]
+
+SLIDE 18: OUTPUT SCREENSHOT (CUSTOMER)
+- Title: Customer E-Commerce UI
+- Content: [Customer Shopping Page-ன் ஸ்கிரீன்ஷாட்டை இங்கே வைக்கவும்]
+
+SLIDE 19: SYSTEM TESTING
+- Title: System Testing & Quality Assurance
+- Unit Testing: Verified mathematical accuracy of inventory deduction logic using isolated testing.
+- Integration Testing: Simulated heavy POST request traffic via Postman to ensure API endpoints did not crash.
+- End-to-End Testing: Verified that a Staff POS sale instantly reflected as a stock drop on the live Customer E-Commerce portal without refreshing the page.
+
+SLIDE 20: CONCLUSION
+- Title: Conclusion
+- Successfully engineered an enterprise-grade ERP system bridging physical retail and digital storefronts.
+- Eliminated the logistical nightmare of localized stockouts using predictive cross-branch routing.
+- Validated the hypothesis that AI-driven catalog sorting drastically improves user engagement.
+- Delivered a highly scalable, secure, and production-ready software architecture.
+
+SLIDE 21: FUTURE ENHANCEMENTS
+- Title: Future Scope
+- Integration of Google Maps Geolocation APIs to auto-detect user location without manual branch selection.
+- Connecting external payment gateways (Stripe/Razorpay) for live credit card processing.
+- Implementation of WebSockets for instant push notifications to the Admin dashboard.
+
+SLIDE 22: THANK YOU
+- Title: Questions & Answers
+- Content: Thank You!
+================================================================================

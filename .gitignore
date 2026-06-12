@@ -1,0 +1,10 @@
+*.log
+hs_err_pid*
+replay_pid*
+.DS_Store
+node_modules/
+dist/
+build/
+target/
+.env
+.vscode/

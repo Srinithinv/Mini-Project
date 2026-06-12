@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GadgetSync Pure HTML Flowchart</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #1a202c;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+        }
+
+        .flowchart-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .node {
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #2d3748;
+            border: 2px solid;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin: 10px 0;
+            width: 250px;
+            z-index: 2;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* Node Colors */
+        .start-end { background-color: #d5f5e3; border-color: #2ecc71; color: #1e8449; border-radius: 50px; }
+        .decision { background-color: #fdebd0; border-color: #f39c12; color: #b9770e; transform: scale(1.05); }
+        .admin { background-color: #fcf3cf; border-color: #f1c40f; color: #9c8005; }
+        .staff { background-color: #d6eaf8; border-color: #3498db; color: #1b4f72; }
+        .customer { background-color: #f5eef8; border-color: #9b59b6; color: #512e5f; }
+        .ai { background-color: #d1f2eb; border-color: #1abc9c; color: #0e6251; }
+        .system { background-color: #fadbd8; border-color: #e74c3c; color: #78281f; }
+
+        .arrow-down {
+            width: 2px;
+            height: 30px;
+            background-color: #718096;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .arrow-down::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: -4px;
+            border-width: 5px 5px 0;
+            border-style: solid;
+            border-color: #718096 transparent transparent transparent;
+        }
+
+        .arrow-label {
+            background: #f0f2f5;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #4a5568;
+            position: relative;
+            top: 5px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            z-index: 10;
+        }
+
+        .split-branches {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            width: 100%;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        /* Horizontal line connecting branches */
+        .split-branches::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 17%;
+            right: 17%;
+            height: 2px;
+            background-color: #718096;
+            z-index: 0;
+        }
+
+        .branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            position: relative;
+        }
+
+        /* Vertical lines from the horizontal branch line */
+        .branch::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            width: 2px;
+            height: 20px;
+            background-color: #718096;
+        }
+        
+        .branch::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            width: 2px;
+            height: 30px;
+            background-color: #718096;
+        }
+
+        .merge-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 30px;
+            position: relative;
+            width: 100%;
+        }
+
+        .merge-container::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            left: 17%;
+            right: 17%;
+            height: 2px;
+            background-color: #718096;
+            z-index: 0;
+        }
+        
+        .final-arrow {
+            width: 2px;
+            height: 30px;
+            background-color: #718096;
+            position: relative;
+        }
+        .final-arrow::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: -4px;
+            border-width: 5px 5px 0;
+            border-style: solid;
+            border-color: #718096 transparent transparent transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>GadgetSync: Unified System Workflow</h1>
+
+    <div class="flowchart-container">
+        
+        <!-- START -->
+        <div class="node start-end">▶ START SYSTEM</div>
+        <div class="arrow-down"></div>
+        <div class="node decision">SELECT USER ROLE</div>
+
+        <!-- THREE BRANCHES -->
+        <div class="split-branches">
+            
+            <!-- ADMIN BRANCH -->
+            <div class="branch">
+                <div class="arrow-label" style="top: -30px;">Admin Role</div>
+                <div class="node admin">🛡️ ADMIN LOGIN</div>
+                <div class="arrow-down"></div>
+                <div class="node decision">Verify 2FA</div>
+                <div class="arrow-down"><span class="arrow-label">Success</span></div>
+                <div class="node admin">⚙️ ACCESS COMMAND CENTER</div>
+                <div class="arrow-down"></div>
+                <div class="node admin">🏢 MANAGE BRANCHES & CATALOG</div>
+                <div class="arrow-down"></div>
+                <div class="node admin">✅ APPROVE STOCK TRANSFERS</div>
+                <div class="arrow-down"></div>
+                <div class="node ai">🚚 RUN LOGISTICS & NLP AI</div>
+            </div>
+
+            <!-- STAFF BRANCH -->
+            <div class="branch">
+                <div class="arrow-label" style="top: -30px;">Staff Role</div>
+                <div class="node staff">👷 STAFF LOGIN</div>
+                <div class="arrow-down"></div>
+                <div class="node staff">🏪 ACCESS LOCAL POS</div>
+                <div class="arrow-down"></div>
+                <div class="node staff">💵 PROCESS IN-STORE SALES</div>
+                <div class="arrow-down"></div>
+                <div class="node staff">🔎 MONITOR LOCAL SHELVES</div>
+                <div class="arrow-down"></div>
+                <div class="node decision">IS LOCAL STOCK LOW?</div>
+                <div class="arrow-down"><span class="arrow-label">Yes</span></div>
+                <div class="node staff">📤 REQUEST STOCK TRANSFER</div>
+            </div>
+
+            <!-- CUSTOMER BRANCH -->
+            <div class="branch">
+                <div class="arrow-label" style="top: -30px;">Customer Role</div>
+                <div class="node customer">🛒 CUSTOMER LOGIN</div>
+                <div class="arrow-down"></div>
+                <div class="node ai">🤖 TRAIN AI PERSONAL SHOPPER</div>
+                <div class="arrow-down"></div>
+                <div class="node customer">📱 VIEW AI SORTED CATALOG</div>
+                <div class="arrow-down"></div>
+                <div class="node customer">🛍️ SELECT PRODUCT</div>
+                <div class="arrow-down"></div>
+                <div class="node decision">LOCAL STOCK AVAILABLE?</div>
+                <div class="arrow-down"><span class="arrow-label">Yes (or Cross-Branch)</span></div>
+                <div class="node customer">🛒 ADD TO CART & CHECKOUT</div>
+            </div>
+
+        </div>
+
+        <!-- MERGE AND END -->
+        <div class="merge-container">
+            <div class="final-arrow"></div>
+            <div class="node system">💾 GLOBAL DATABASE SYNC</div>
+            <div class="arrow-down"></div>
+            <div class="node start-end">🔌 END</div>
+        </div>
+
+    </div>
+
+</body>
+</html>
